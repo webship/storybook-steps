@@ -1,0 +1,61 @@
+.ws-button {
+  font-family: system-ui, sans-serif;
+  font-weight: 600;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.ws-button--small { font-size: 12px; padding: 6px 12px; }
+.ws-button--medium { font-size: 14px; padding: 10px 18px; }
+.ws-button--large { font-size: 16px; padding: 12px 24px; }
+.ws-button--primary { background-color: rgb(22, 82, 160); color: rgb(255, 255, 255); }
+.ws-button--secondary { background-color: rgb(255, 255, 255); color: rgb(22, 82, 160); border-color: rgb(22, 82, 160); }
+.ws-button--danger { background-color: rgb(176, 32, 32); color: rgb(255, 255, 255); }
+.ws-button:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.ws-alert {
+  font-family: system-ui, sans-serif;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  max-width: 480px;
+  padding: 12px 16px;
+  border-radius: 6px;
+  border-left: 6px solid;
+}
+.ws-alert--info { background: rgb(232, 241, 252); border-color: rgb(22, 82, 160); }
+.ws-alert--success { background: rgb(230, 245, 234); border-color: rgb(24, 120, 60); }
+.ws-alert--warning { background: rgb(253, 244, 220); border-color: rgb(150, 100, 0); }
+.ws-alert--error { background: rgb(252, 233, 233); border-color: rgb(176, 32, 32); }
+.ws-alert__title { margin: 0 0 4px; font-size: 16px; }
+.ws-alert__message { margin: 0; font-size: 14px; }
+.ws-alert__close { margin-left: auto; border: 0; background: transparent; font-size: 14px; cursor: pointer; }
+
+.ws-badge {
+  font-family: system-ui, sans-serif;
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.ws-badge__count {
+  min-width: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.2);
+  text-align: center;
+}
+
+.ws-login {
+  font-family: system-ui, sans-serif;
+  display: grid;
+  gap: 12px;
+  max-width: 320px;
+}
+.ws-login label { display: grid; gap: 4px; font-size: 14px; }
+.ws-login input { font-size: 14px; padding: 8px; border: 1px solid rgb(120, 120, 120); border-radius: 4px; }
+.ws-login__message { margin: 0; font-size: 14px; }
+.ws-login__message--error { color: rgb(176, 32, 32); }
