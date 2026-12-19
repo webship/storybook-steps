@@ -126,7 +126,9 @@ require: [
   'node_modules/webship-js/tests/step-definitions/**/*.js',
   'node_modules/@webship-js/storybook-steps/tests/step-definitions/**/*.js',
 ],
-tags: process.env.CUCUMBER_TAGS || 'not @wip and not @must-fail',
+// The pack's features hold one check for a static build (@static-build) and one for a development server
+// (@dev-server): leave out the one that is not yours ("and not @static-build" against `storybook dev`).
+tags: process.env.CUCUMBER_TAGS || 'not @wip and not @must-fail and not @dev-server',
 worldParameters: {
   launchUrl: process.env.LAUNCH_URL || 'https://storybooksteps.ddev.site',
   // A workshop has no accounts.
