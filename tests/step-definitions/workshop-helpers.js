@@ -20,7 +20,9 @@
 // Everything builds on webship-js's own helpers (`gotoUrl`, `friendly`) so the
 // steps fail the way the core webship-js steps do.
 
-const { gotoUrl, friendly } = require('webship-js/tests/step-definitions/webship');
+const webship = require('webship-js/tests/step-definitions/webship');
+
+const { gotoUrl, friendly, waitBudget } = webship;
 
 const PREVIEW = '#storybook-preview-iframe';
 const PANEL = '#storybook-panel-root';
@@ -29,13 +31,15 @@ const NOT_THE_WORKSHOP = 'Open the workshop first (I open the component workshop
 
 /**
  * The per-assertion wait budget: `minWaitTime.page` from cucumber.js, at least
- * 10 seconds. Kept below webship-js's 45 second step timeout.
+ * webship-js's `waitBudget(world, 'step')` (`WEBSHIP_WAIT_STEP`, then
+ * `worldParameters.timeouts.step`, 10 seconds by default). Kept below
+ * webship-js's 45 second step timeout.
  *
  * @param {object} world
  * @returns {number}
  */
 function budget(world) {
-  return Math.max((world && world.minWaitTime && world.minWaitTime.page) || 0, 10000);
+  return Math.max((world && world.minWaitTime && world.minWaitTime.page) || 0, waitBudget(world, 'step'));
 }
 
 /** White space collapsed and trimmed. */
@@ -86,18 +90,19 @@ function onSite(world) {
 }
 
 /**
- * Poll `read` until `check` accepts its value, at most `timeout` ms (the
- * budget by default); then throw the friendly error `explain` builds from the
- * last value.
+ * Read `read` until `check` accepts its value, at most `timeout` ms (the
+ * budget by default), with webship-js's `eventually`; then throw the friendly
+ * error `explain` builds from the last value read, in the step's own words.
+ * (webship-js's `eventually` reads an error of `read` as "not yet", so what it
+ * throws is the wait running out.) A read must not wait for an element: it
+ * runs inside the wait.
  */
 async function eventually(world, read, check, explain, timeout) {
-  const deadline = Date.now() + (timeout || budget(world));
   let value;
-  for (;;) {
-    value = await read();
-    if (check(value)) return value;
-    if (Date.now() > deadline) throw friendly(explain(value));
-    await world.page.waitForTimeout(100);
+  try {
+    return await webship.eventually(world, async () => { value = await read(); return value; }, check, { timeout: timeout || budget(world) });
+  } catch (error) {
+    throw friendly(explain(value));
   }
 }
 

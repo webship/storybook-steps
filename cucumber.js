@@ -77,6 +77,9 @@ module.exports = {
       javascript: { mode: process.env.WEBSHIP_JS_ERROR_MODE || 'warn', levels: ['error'], beforeScenario: false, afterScenario: true },
       // A workshop has no accounts: nobody signs in.
       users: {},
+      // The ceilings of the waits of the steps, in ms (webship-js's waitBudget; WEBSHIP_WAIT_LOOKUP, _STEP and _PAGE
+      // win). Each check of the pack waits up to step (or minWaitTime.page, when that is longer).
+      timeouts: { lookup: 5000, step: 10000, page: 30000 },
       minWaitTime: {
         page: 3000,
         before_scenario: 0,

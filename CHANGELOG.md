@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.0.1 (2026-12-21)
+
+- Every wait follows the webship-js steps standard (#3): no swallowed errors, the checks wait with webship-js's `eventually` instead of a
+  loop with a pause, and their length comes from `waitBudget` (`worldParameters.timeouts.step`, or `minWaitTime.page`
+  when longer) instead of a time written in the code. Every step phrase is unchanged.
+
 ## 2.0.0
 
 - First release: steps for the sidebar (the tree, expanding and collapsing, the open entry, the search), opening a

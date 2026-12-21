@@ -80,8 +80,10 @@ When(/^(I |we )*(hide|show) the addon panel$/, async function (pronounCase, acti
   const shown = await visible();
   if (action === 'hide' && shown) await this.page.getByRole('button', { name: 'Hide addon panel', exact: true }).first().click();
   if (action === 'show' && !shown) {
-    await this.page.locator('body').click({ position: { x: 1, y: 1 } }).catch(() => {});
-    await this.page.keyboard.press('Alt+a').catch(() => {});
+    // The shortcut goes to the manager: a click on a spot of the page (a point, as a person clicks) takes the focus
+    // out of the preview frame first.
+    await this.page.mouse.click(1, 1);
+    await this.page.keyboard.press('Alt+a');
     if (!(await visible())) await this.page.keyboard.press('a');
   }
   await eventually(this, visible, (v) => v === (action === 'show'), () => ({
