@@ -358,7 +358,8 @@ When(/^(I |we )*clear the sidebar search$/, async function (pronounCase) {
   await box.press('Escape');
   await eventually(this, async () => {
     const r = await searchResults(this);
-    if (r.results.length || r.empty) await box.press('Escape').catch(() => {});
+    // A press that fails here is read as "not yet" by the wait.
+    if (r.results.length || r.empty) await box.press('Escape');
     return r;
   }, (r) => r.results.length === 0 && !r.empty, (r) => ({
     message: `The sidebar still shows ${r.empty ? '"No components found"' : `the results ${listed(r.results.map((x) => x.label))}`} after its search box was cleared.`,

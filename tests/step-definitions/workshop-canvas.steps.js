@@ -7,9 +7,10 @@
 // the switches of the grid, the outline and the measure).
 
 const { When, Then } = require('@cucumber/cucumber');
-const { gotoUrl, friendly } = require('webship-js/tests/step-definitions/webship');
+const { gotoUrl, friendly, isTimeout } = require('webship-js/tests/step-definitions/webship');
 const {
   PREVIEW,
+  budget,
   clean,
   listed,
   same,
@@ -166,7 +167,8 @@ Then(/^the "([^"]*)" (button|heading|text) in the canvas should have the style "
   if (kind === 'text') {
     // The innermost element that holds the text (a badge holds its count beside its word).
     element = canvas(this).locator('*').filter({ hasText: name }).last();
-    await element.waitFor({ state: 'visible', timeout: 10000 }).catch(() => {
+    await element.waitFor({ state: 'visible', timeout: budget(this) }).catch((error) => {
+      if (!isTimeout(error)) throw error;
       throw friendly({ message: `The canvas shows no text "${name}".`, hint: 'Name a text as it shows in the story.' });
     });
   } else {

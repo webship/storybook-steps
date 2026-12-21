@@ -1,6 +1,6 @@
 {
   "name": "@webship-js/storybook-steps",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Cucumber step definitions for component workshops built with Storybook, a pack for webship-js (Playwright and Cucumber): the sidebar and its story tree, the search, opening a story or a docs page, the canvas frame and what a story renders in it, the controls that change a story's args, the actions log, the interactions of a play function, the accessibility checks, the toolbar (backgrounds, viewports, tools), the docs page with its args table and its code, and the story index of a static build, all waited on through the workshop's own signals.",
   "main": "tests/step-definitions/workshop-helpers.js",
   "files": [
@@ -62,11 +62,11 @@
     "node": ">= 24.0"
   },
   "peerDependencies": {
-    "webship-js": "^2.0.21"
+    "webship-js": "^2.0.22"
   },
   "devDependencies": {
     "tsx": "^4.23.0",
-    "webship-js": "^2.0.21"
+    "webship-js": "^2.0.22"
   },
   "overrides": {
     "@cucumber/cucumber": "^12"
